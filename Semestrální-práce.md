@@ -57,3 +57,88 @@ Do activity_main.xml přidáme RecyklerView pro zobrazování knížek. Poté p�
         app:layout_constraintEnd_toEndOf="parent"
         android:backgroundTint="@color/add"/>
 ```
+### Drawable
+Aby fungovalo tlačítko, musíme do drawable přidat obrázek baseline_add_24.xml.
+Kliknout pravém tlačítkem na drawable -> New -> Vector Asset -> Levé kliknutí na obrázek u Clip art: -> Vybrat co chceme -> Uložit
+
+## Vytvoření nového layoutu book.xml
+- pravé kliknutí layout -> New -> Layout Resource File
+
+Do nového souboru přidáme textView pro jméno autora, Název knihy, žánru a místo, kde se kniha nachází. Dále přidáme checkBox jestli je kniha zabraná.
+
+```
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="8dp">
+
+
+    <TextView
+        android:id="@+id/tvBookName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="Název"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/cbBookTaken"
+        app:layout_constraintEnd_toStartOf="@id/cbBookTaken"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
+
+    <TextView
+        android:id="@+id/tvAutor"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Autor"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/cbBookTaken"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvType"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="164dp"
+        android:text="Žánr"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/cbBookTaken"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <TextView
+        android:id="@+id/tvPlace"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="56dp"
+        android:text="Místo"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <CheckBox
+        android:id="@+id/cbBookTaken"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Zabraná"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:buttonTint="@color/primary"
+        />
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+ 
+
+## Vložení nového souboru BookList.kt
+ - pravé kliknutí com.example.semproject -> New -> Kotlin Class/File -> Class -> napsat název a Enter
+
+
