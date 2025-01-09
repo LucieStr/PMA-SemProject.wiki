@@ -138,7 +138,17 @@ Do nového souboru přidáme textView pro jméno autora, Název knihy, žánru a
 ```
  
 
-## Vložení nového souboru BookList.kt
+## Vložení nového souboru Library.kt
  - pravé kliknutí com.example.semproject -> New -> Kotlin Class/File -> Class -> napsat název a Enter
 
+```
+data class Library(
+    val id: String = "", // Identifikátor knihy (pro Firestore)
+    var name: String = "" , // Název knihy
+    var autor: String = "", //jméno autora
+    var place: String = "", //místo, kde se nachází kniha
+    var type: String = "", //žánr knihy
+    var taken: Boolean = false
+)
+```
 
