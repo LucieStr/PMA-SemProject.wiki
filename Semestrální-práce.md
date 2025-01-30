@@ -193,7 +193,7 @@ class BookList (
 ```
 
 ## MainActivity.kt
-Do MainActivity.kt přidáme funkce loadBooks, updateBooks, showAddBookDialog a addBook.
+Do MainActivity.kt přidáme funkce loadBooks, updateBooks, showAddBookDialog a addBook. Zároveň přidáme logiku pro tlačítko přidat knihu. Tato logika se přidá do onCreate.
 ```
 class MainActivity : AppCompatActivity() {
 private lateinit var binding: ActivityMainBinding
@@ -209,6 +209,9 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
     binding.recyclerViewBooks.layoutManager = LinearLayoutManager(this)
     binding.recyclerViewBooks.adapter = bookList
+        binding.fabAddBook.setOnClickListener {
+            showAddBookDialog()
+        }
 
     loadBooks()
 }
