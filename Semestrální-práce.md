@@ -267,3 +267,54 @@ private fun addBook(name: String) {
     bookList.notifyItemInserted(books.size - 1)
 }
 ```
+
+Přidáme funkci pro zobrazení dialogového okna, do kterého se zadá nová kniha.
+```
+private fun showAddBookDialog() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Přidat knihu")
+
+        val layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+
+        val inputName = EditText(this)
+        inputName.hint = "Název knihy"
+        inputName.inputType = InputType.TYPE_CLASS_TEXT
+        layout.addView(inputName)
+
+        val inputAuthor = EditText(this)
+        inputAuthor.hint = "Autor knihy"
+        inputAuthor.inputType = InputType.TYPE_CLASS_TEXT
+        layout.addView(inputAuthor)
+
+        val inputPlace = EditText(this)
+        inputPlace.hint = "Místo"
+        inputPlace.inputType = InputType.TYPE_CLASS_TEXT
+        layout.addView(inputPlace)
+
+        val inputType = EditText(this)
+        inputType.hint = "Typ knihy"
+        inputType.inputType = InputType.TYPE_CLASS_TEXT
+        layout.addView(inputType)
+
+        builder.setView(layout)
+
+        builder.setPositiveButton("Přidat") { _, _ ->
+            val bookName = inputName.text.toString()
+            val bookAuthor = inputAuthor.text.toString()
+            val bookPlace = inputPlace.text.toString()
+            val bookType = inputType.text.toString()
+            if (bookName.isNotBlank()) {
+                addBook(bookName, bookAuthor, bookPlace, bookType)
+            } else {
+                Toast.makeText(this, "Kniha nemůže být bez názvu", Toast.LENGTH_SHORT).show()
+            }
+        }
+        builder.setNegativeButton("Zrušit") { dialog, _ ->
+            dialog.cancel()
+        }
+
+        builder.show()
+    }
+
+```
