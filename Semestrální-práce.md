@@ -613,3 +613,59 @@ Dále přidáme funkci **showEditBookDialog**.
     }
 
 ```
+## Vyhledávání
+Do MainActivity.kt přidáme funkci na vyhledávání.
+```
+ private fun searchBooks(query: String) {
+        if (query.isNotBlank()) {
+            firestore.collection("books")
+                .whereEqualTo("name", query)
+                .get()
+                .addOnSuccessListener { result ->
+                    books.clear()
+                    for (document in result) {
+                        val book = document.toObject(Library::class.java)
+                        books.add(book)
+                    }
+                     bookList.notifyDataSetChanged()
+                    println("Books loaded from Firestore")
+                }
+                .addOnFailureListener { e ->
+                    println("Error loading books: ${e.message}")
+                }
+        } else {
+            // Pokud je vyhledávací dotaz prázdný, načtěte všechny knihy
+            loadBooksFromFirestore()
+        }
+    }
+```
+Dále upravíme activity_main.xml.
+- přidáme textView s názvem Knihovna, zarovnáme na střed
+- přidáme editText pro vyhledávání
+```
+  <TextView
+        android:id="@+id/headerTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="152dp"
+        android:layout_marginTop="16dp"
+        android:text="Knihovna"
+        android:textAlignment="center"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/searchEditText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Vyhledávání"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintTop_toBottomOf="@id/headerTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+```
