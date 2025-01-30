@@ -410,3 +410,147 @@ Přidáme funkci pro aktualizaci v reálném čase.
     }
 ```
 Nesmíme zapomenout přidat nové funkce do onCreate.
+
+## Mazání knih z databáze
+Nejprve přidáme do book.xml tlačítko pro mazání záznamů.
+Pro kontrolu je vložen celý kód.
+```
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="8dp">
+
+
+    <TextView
+        android:id="@+id/tvBookName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="Název"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/cbBookTaken"
+        app:layout_constraintEnd_toStartOf="@id/cbBookTaken"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
+
+    <TextView
+        android:id="@+id/tvAutor"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Autor"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/cbBookTaken"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvType"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="164dp"
+        android:text="Žánr"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/cbBookTaken"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <TextView
+        android:id="@+id/tvPlace"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="56dp"
+        android:text="Místo"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <CheckBox
+        android:id="@+id/cbBookTaken"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Zabraná"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:buttonTint="@color/primary"
+        />
+
+
+    <Button
+        android:id="@+id/btnEdit"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="68dp"
+        android:layout_marginEnd="28dp"
+        android:layout_weight="1"
+        android:text="Upravit"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:backgroundTint="@color/primary"
+        />
+
+    <Button
+        android:id="@+id/btnDelete"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="68dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:text="Smazat"
+        app:layout_constraintEnd_toStartOf="@+id/btnEdit"
+        app:layout_constraintTop_toTopOf="parent"
+        android:backgroundTint="@color/delete"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+
+Do MainActivity.kt přidáme funkci **deleteBook**.
+```
+    private fun deleteBook(book: Library) {
+        if (book.id.isNotBlank()) {
+            val bookRef = firestore.collection("books").document(book.id)
+            bookRef.delete()
+                .addOnSuccessListener {
+                    books.remove(book)
+                    bookList.notifyDataSetChanged()
+                    println("Book deleted successfully: ${book.name}")
+                    Toast.makeText(this, "Smazáno", Toast.LENGTH_SHORT).show()
+                }
+                .addOnFailureListener { e ->
+                    println("Error deleting book: ${e.message}")
+                    Toast.makeText(this, "Chyba", Toast.LENGTH_SHORT).show()
+                }
+        } else {
+            println("Error: Book ID is blank")
+            Toast.makeText(this, "Kniha nemá ID", Toast.LENGTH_SHORT).show()
+        }
+    }
+```
+
+Abychom nesmazali knihu, kterou nechceme, přidáme dialog pro potvrzení smazání.
+```
+  private fun confirmDeleteBook(book: Library) {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Smazat knihu")
+        builder.setMessage("Opravdu chcete smazat tuto knihu?")
+
+        builder.setPositiveButton("Ano") { _, _ ->
+            deleteBook(book)
+        }
+        builder.setNegativeButton("Ne") { dialog, _ ->
+            dialog.cancel()
+        }
+
+        builder.show()
+    }
+```
+Nezapomenou přidat funkce do OnCreate.
