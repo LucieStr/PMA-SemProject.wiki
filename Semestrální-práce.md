@@ -353,3 +353,60 @@ Nezapomenout přidat do OnCreate.
 ```
 firestore = FirebaseFirestore.getInstance()
 ```
+## Úprava funkce addBook
+```
+    private fun addBook(name: String, autor: String, place: String, type: String) {
+        val newBook = Library(
+            id = firestore.collection("books").document().id,
+            name = name,
+            autor = autor,
+            place = place,
+            type = type,
+            taken = false
+        )
+        firestore.collection("books").document(newBook.id).set(newBook)
+            .addOnSuccessListener {
+                println("Book added to Firestore: $name")
+            }
+            .addOnFailureListener { e ->
+                println("Error adding book: ${e.message}")
+            }
+    }
+```
+## Fukce pro načítání z FireBase
+```
+    private fun loadBooksFromFirestore() {
+        firestore.collection("books").get()
+            .addOnSuccessListener { result ->
+                books.clear()
+                for (document in result) {
+                    val book = document.toObject(Library::class.java)
+                    books.add(book)
+                }
+                bookList.notifyDataSetChanged()
+                println("Books loaded from Firestore")
+            }
+            .addOnFailureListener { e ->
+                println("Error loading books: ${e.message}")
+            }
+    }
+```
+Přidáme funkci pro aktualizaci v reálném čase.
+```
+   private fun listenToBooksUpdates() {
+        firestore.collection("books").addSnapshotListener { snapshots, e ->
+            if (e != null) {
+                println("Listen failed: ${e.message}")
+                return@addSnapshotListener
+            }
+
+            books.clear()
+            for (document in snapshots!!) {
+                val book = document.toObject(Library::class.java)
+                books.add(book)
+            }
+            bookList.notifyDataSetChanged()
+        }
+    }
+```
+Nesmíme zapomenout přidat nové funkce do onCreate.
