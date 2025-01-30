@@ -411,8 +411,8 @@ Přidáme funkci pro aktualizaci v reálném čase.
 ```
 Nesmíme zapomenout přidat nové funkce do onCreate.
 
-## Mazání knih z databáze
-Nejprve přidáme do book.xml tlačítko pro mazání záznamů.
+## Mazání  a úprava knih 
+Nejprve přidáme do book.xml tlačítko pro mazání  a úpravu záznamů.
 Pro kontrolu je vložen celý kód.
 ```
 <androidx.constraintlayout.widget.ConstraintLayout
@@ -554,3 +554,62 @@ Abychom nesmazali knihu, kterou nechceme, přidáme dialog pro potvrzení smazá
     }
 ```
 Nezapomenou přidat funkce do OnCreate.
+
+Dále přidáme funkci **showEditBookDialog**.
+```
+ private fun showEditBookDialog(book: Library) {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Upravit knihu")
+
+        val layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+
+        val inputName = EditText(this)
+        inputName.hint = "Název knihy"
+        inputName.inputType = InputType.TYPE_CLASS_TEXT
+        inputName.setText(book.name)
+        layout.addView(inputName)
+
+        val inputAuthor = EditText(this)
+        inputAuthor.hint = "Autor knihy"
+        inputAuthor.inputType = InputType.TYPE_CLASS_TEXT
+        inputAuthor.setText(book.autor)
+        layout.addView(inputAuthor)
+
+        val inputPlace = EditText(this)
+        inputPlace.hint = "Místo"
+        inputPlace.inputType = InputType.TYPE_CLASS_TEXT
+        inputPlace.setText(book.place)
+        layout.addView(inputPlace)
+
+        val inputType = EditText(this)
+        inputType.hint = "Typ knihy"
+        inputType.inputType = InputType.TYPE_CLASS_TEXT
+        inputType.setText(book.type)
+        layout.addView(inputType)
+
+        builder.setView(layout)
+
+        builder.setPositiveButton("Upravit") { _, _ ->
+            val bookName = inputName.text.toString()
+            val bookAuthor = inputAuthor.text.toString()
+            val bookPlace = inputPlace.text.toString()
+            val bookType = inputType.text.toString()
+            if (bookName.isNotBlank()) {
+                book.name = bookName
+                book.autor = bookAuthor
+                book.place = bookPlace
+                book.type = bookType
+                updateBook(book)
+            } else {
+                Toast.makeText(this, "Kniha nemůže být bez názvu", Toast.LENGTH_SHORT).show()
+            }
+        }
+        builder.setNegativeButton("Zrušit") { dialog, _ ->
+            dialog.cancel()
+        }
+
+        builder.show()
+    }
+
+```
